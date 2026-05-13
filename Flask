@@ -1,0 +1,33 @@
+
+from flask import Flask, request, jsonify
+import requests, os
+
+app = Flask(__name__)
+
+OXXO_API_KEY = os.getenv("OXXO_API_KEY")
+OXXO_API_URL = os.getenv("OXXO_API_URL")
+
+@app.route("/api/payments/oxxo", methods=["POST"])
+def create_oxxo_reference():
+    data = request.json
+    payload = {
+        "amount": data.get("amount"),
+        "currency": "MXN",
+        "name": data.get("name"),
+        "email": data.get("email"),
+        "merchantReferenceCode": data.get("reference")
+    }
+    headers = {
+        "Authorization": OXXO_API_KEY,
+        "accept": "application/json",
+        "content-type": "application/json"
+    }
+    r = requests.post(OXXO_API_URL, json=payload, headers=headers)
+    return jsonify(r.json())
+
+@app.route("/api/payments/oxxo/webhook", methods=["POST"])
+def oxxo_webhook():
+    event = request.json
+    # Aquí procesas el evento: pago confirmado, expirado, etc.
+    print("Webhook recibido:", event)
+    return jsonify({"status": "ok"})
