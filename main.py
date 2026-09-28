@@ -25,8 +25,12 @@ def create_oxxo_reference():
     }
     r = requests.post(OXXO_API_URL, json=payload, headers=headers)
     return jsonify(r.json())
-
-# Webhook de confirmación
+    
+@app.route('/')
+def home():
+    return "Neuraforge AI Suite API is running"
+    
+    # Webhook de confirmación
 @app.route("/api/payments/oxxo/webhook", methods=["POST"])
 def oxxo_webhook():
     event = request.json
