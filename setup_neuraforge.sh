@@ -40,7 +40,7 @@ echo "web: python main.py" > Procfile
 # 8. Variables de entorno (ejemplo)
 export FLASK_APP=main.py
 export FLASK_ENV=production
-export API_URL="https://your-public-api-url.com"
+export API_URL="https://go-chatbots.onrender.com"
 
 # 9. Lanzar servidor local (para pruebas)
 nohup python main.py &
